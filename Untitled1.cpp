@@ -1,15 +1,18 @@
 #include <iostream>
+#include <conio.h>
 using namespace std;
 int main() {
-//tworze tablice 10x10
+
 char plansza [10][10];
-//x to wiersz y to kolumna, zapamietuje pozycje graczy w zwyklych zmiennych
-int graczX = 1; //pozycja startowa
-int graczY = 1;
+const int LICZBA_GRACZY = 3;
+
+int graczX [LICZBA_GRACZY] = {1, 2 , 1};
+int graczY [LICZBA_GRACZY] = {1, 1, 3};
 
 int zombieX = 8;
 int zombieY = 8;
-
+while(true){
+system("cls");
 cout << "=== GRA ===" << endl;
 cout << "sterowanie: w (gora), s (dol), a (lewo), d (prawo)" << endl;
 // wypelniam cala tablice kropkami
@@ -20,10 +23,25 @@ for (int i=0; i<10; i++) {
         plansza[i][j] = '.';
     }
 }
-        // pozycje  graczy w tablicy
+for(int i=0; i<LICZBA_GRACZY; i++) {
+plansza[graczX[i]][graczY[i]] = 'G';
+
+}
+
+for(int i=0; i<LICZBA_GRACZY; i++) {
+    if(zombieX == graczX[i] && zombieY == graczY[i]){
+        plansza[graczX[i]][graczY[i]] = 'Z';
+    }
+
+}
         plansza[graczX][graczY] = 'G';
+        for(int i=0; i<10; i++) {
+            for(int j=0; j<10; j++){
+                cout << plansza[i][j] << " ";
+            }
+            cout << endl;
+        }
         plansza[zombieX][zombieY] = 'Z';
-        //wyswietlanie planszy
         for(int i=0; i<10; i++) {
             for(int j=0; j<10; j++){
                 cout << plansza[i][j] << " ";
@@ -33,7 +51,8 @@ for (int i=0; i<10; i++) {
 
             cout << "Twoj ruch (w/a/s/d): ";
             char ruch;
-            cin>>ruch;
+            //cin>>ruch;
+            ruch=getch();
 
             if(ruch == 'w' && graczX > 0)
                 graczX--;
@@ -46,10 +65,16 @@ for (int i=0; i<10; i++) {
 
             if (zombieX < graczX) zombieX++;
             else if (zombieX > graczX) zombieX--;
+            if(zombieY < graczY) zombieY++;
+            else if(zombieY > graczY) zombieY--;
 
             if(zombieX == graczX && zombieY > graczY) {
                 cout << "zombie cie zlapal" << endl;
+                break;
                 }
+}
                 return 0;
-            }
+}
+
+
 
